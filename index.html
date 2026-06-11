@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>求人のご案内｜武藤 玲子 様</title>
+<style>
+/* ===== RESET & BASE ===== */
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  font-family:"Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",sans-serif;
+  color:#2b2a27;background:#f5f4f0;line-height:1.85;font-size:15px;
+  padding-bottom:80px;
+}
+.wrap{max-width:820px;margin:0 auto;padding:0 18px;}
+
+/* ===== GLOBAL HEADER ===== */
+.g-header{
+  background:#1c1f24;color:#fff;padding:22px 0 16px;text-align:center;
+}
+.g-header .badge{
+  display:inline-block;font-size:11px;letter-spacing:.2em;
+  border:1px solid rgba(255,255,255,.35);padding:2px 12px;margin-bottom:8px;
+  color:#c8c0b4;
+}
+.g-header h1{font-size:18px;font-weight:700;letter-spacing:.04em;}
+.g-header p{font-size:12px;color:#9a9690;margin-top:4px;}
+
+/* ===== TAB NAV ===== */
+.tab-bar{
+  background:#fff;border-bottom:2px solid #e0dcd4;
+  position:sticky;top:0;z-index:100;
+}
+.tab-bar .wrap{display:flex;gap:0;}
+.tab-btn{
+  flex:1;padding:14px 0;text-align:center;font-size:14px;font-weight:700;
+  cursor:pointer;border:none;background:transparent;color:#8a8580;
+  border-bottom:3px solid transparent;transition:all .2s;
+  letter-spacing:.04em;
+}
+.tab-btn:hover{color:#3a3632;}
+.tab-btn.active-m{color:#1e5c44;border-bottom-color:#1e5c44;}
+.tab-btn.active-s{color:#8a5a1e;border-bottom-color:#8a5a1e;}
+.tab-btn .label{display:block;font-size:11px;font-weight:400;margin-top:2px;color:#aaa6a0;}
+
+/* ===== PAGE CONTAINER ===== */
+.page{display:none;}
+.page.show{display:block;}
+
+/* ===== MARUKOMA THEME ===== */
+.m-hero{background:linear-gradient(135deg,#143f2f,#1e5c44);color:#fff;padding:36px 0 30px;}
+.m-hero .kind{font-size:12px;letter-spacing:.25em;border-bottom:1px solid #c8a558;display:inline-block;padding-bottom:4px;margin-bottom:14px;color:#e8dcc0;}
+.m-hero h2{font-size:24px;font-weight:700;line-height:1.5;display:block;margin:0;color:#fff;border:none;padding:0;}
+.m-hero h2::before{display:none;}
+.m-hero .co{font-size:15px;margin-top:10px;color:#d4e3da;}
+.m-hero .lead{margin-top:16px;background:rgba(255,255,255,.1);border-left:3px solid #c8a558;padding:12px 16px;font-size:14px;}
+.m h3-sec{font-size:17px;color:#143f2f;margin:34px 0 12px;display:flex;align-items:center;gap:10px;}
+.m .sec-title{font-size:17px;color:#143f2f;margin:34px 0 12px;display:flex;align-items:center;gap:10px;}
+.m .sec-title::before{content:"";width:14px;height:14px;background:#c8a558;flex:none;}
+.m .card{background:#fff;border:1px solid #d8d2c4;border-radius:6px;padding:18px 22px;}
+.m table{width:100%;border-collapse:collapse;font-size:14px;}
+.m th,.m td{border:1px solid #d8d2c4;padding:9px 14px;text-align:left;vertical-align:top;}
+.m th{background:#f4efe6;font-weight:700;white-space:nowrap;width:160px;}
+.m .point{background:#f4efe6;border-radius:6px;padding:16px 20px;margin-bottom:12px;}
+.m .point h3{font-size:15px;color:#143f2f;margin-bottom:6px;}
+.m .you{background:#fff;border:2px solid #1e5c44;border-radius:6px;padding:18px 22px;}
+.m .you h3{color:#143f2f;font-size:16px;margin-bottom:8px;}
+.m .em{font-weight:700;background:linear-gradient(transparent 65%,#efe2bd 65%);}
+.m .step .n{background:#1e5c44;}
+.m .foot{background:#143f2f;color:#fff;border-radius:6px;padding:20px 24px;font-size:14px;margin-top:36px;}
+.m .foot strong{color:#e8dcc0;}
+
+/* ===== SHUKEN THEME ===== */
+.s-hero{background:linear-gradient(135deg,#2b2723,#4a423a);color:#fff;padding:36px 0 30px;}
+.s-hero .kind{font-size:12px;letter-spacing:.25em;border-bottom:1px solid #9a6b22;display:inline-block;padding-bottom:4px;margin-bottom:14px;color:#e3d3b8;}
+.s-hero h2{font-size:24px;font-weight:700;line-height:1.5;display:block;margin:0;color:#fff;border:none;padding:0;}
+.s-hero h2::before{display:none;}
+.s-hero .co{font-size:15px;margin-top:10px;color:#d8d0c4;}
+.s-hero .lead{margin-top:16px;background:rgba(255,255,255,.08);border-left:3px solid #9a6b22;padding:12px 16px;font-size:14px;}
+.s .sec-title{font-size:17px;color:#7a5316;margin:34px 0 12px;display:flex;align-items:center;gap:10px;}
+.s .sec-title::before{content:"";width:14px;height:14px;background:#9a6b22;flex:none;}
+.s .card{background:#fff;border:1px solid #ddd5c8;border-radius:6px;padding:18px 22px;}
+.s table{width:100%;border-collapse:collapse;font-size:14px;}
+.s th,.s td{border:1px solid #ddd5c8;padding:9px 14px;text-align:left;vertical-align:top;}
+.s th{background:#f7f2ea;font-weight:700;white-space:nowrap;width:160px;}
+.s .point{background:#f7f2ea;border-radius:6px;padding:16px 20px;margin-bottom:12px;}
+.s .point h3{font-size:15px;color:#7a5316;margin-bottom:6px;}
+.s .you{background:#fff;border:2px solid #9a6b22;border-radius:6px;padding:18px 22px;}
+.s .you h3{color:#7a5316;font-size:16px;margin-bottom:8px;}
+.s .em{font-weight:700;background:linear-gradient(transparent 65%,#f0e0c0 65%);}
+.s .step .n{background:#9a6b22;}
+.s .foot{background:#2b2723;color:#fff;border-radius:6px;padding:20px 24px;font-size:14px;margin-top:36px;}
+.s .foot strong{color:#e3d3b8;}
+
+/* ===== SHARED COMPONENTS ===== */
+ul.plain{padding-left:20px;}
+ul.plain li{margin-bottom:6px;}
+.step{display:flex;gap:12px;margin-bottom:10px;}
+.step .n{flex:none;width:30px;height:30px;border-radius:50%;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px;}
+.note{font-size:12.5px;color:#6e655a;}
+
+@media(max-width:600px){
+  .m-hero h2,.s-hero h2{font-size:20px;}
+  .g-header h1{font-size:16px;}
+  .tab-btn{font-size:13px;padding:12px 0;}
+  .m th,.s th{width:110px;font-size:13px;}
+  .m td,.s td{font-size:13px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== GLOBAL HEADER ===== -->
+<div class="g-header">
+  <div class="wrap">
+    <span class="badge">ジョブリー建設 ／ 求人のご案内</span>
+    <h1>武藤 玲子 様</h1>
+    <p>以下2社の求人をご案内しております。タブで切り替えてご覧ください。</p>
+  </div>
+</div>
+
+<!-- ===== TAB NAV ===== -->
+<div class="tab-bar">
+  <div class="wrap">
+    <button class="tab-btn active-m" onclick="showPage('marukoma')" id="btn-m">
+      マルコマ株式会社
+      <span class="label">設計積算職</span>
+    </button>
+    <button class="tab-btn" onclick="showPage('shuken')" id="btn-s">
+      株式会社秀建
+      <span class="label">内装施工管理職</span>
+    </button>
+  </div>
+</div>
+
+<!-- ========================================================== -->
+<!--  PAGE 1 : マルコマ                                          -->
+<!-- ========================================================== -->
+<div class="page show m" id="page-m">
+
+  <div class="m-hero">
+    <div class="wrap">
+      <p class="kind">求人のご案内</p>
+      <h2>二級建築士・木造建築士の資格を、<br>もう一度「図面の仕事」で稼働させる。</h2>
+      <p class="co">マルコマ株式会社｜プレカット設計積算職（大阪市西区・正社員）</p>
+      <p class="lead">武藤様の<strong>木造建築士×Jw_cad実務経験</strong>が、書類の段階で最も評価されると判断してお持ちした求人です。未経験者をイチから育てる方針を職種紹介で明言している、創業76年の建材総合商社です。</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+
+    <div class="sec-title">会社概要</div>
+    <div class="card">
+      <table>
+        <tr><th>会社名</th><td>マルコマ株式会社</td></tr>
+        <tr><th>本社</th><td>大阪府大阪市西区南堀江2-2-6 ケンザイビル（地下鉄「西大橋」徒歩5分）</td></tr>
+        <tr><th>創業</th><td>1950年（創業76年。「100年企業」を目標に掲げる）</td></tr>
+        <tr><th>規模</th><td>資本金5,000万円／年商約68.7億円／従業員113名</td></tr>
+        <tr><th>事業内容</th><td>建材流通業（建築資材の総合商社）／プレカット加工業（堺市美原区・五條に自社工場）／内外装工事業</td></tr>
+      </table>
+    </div>
+
+    <div class="sec-title">どんな仕事か</div>
+    <div class="card">
+      <p>クライアントから届いた建築設計図をもとに、木造建築の骨組みである<span class="em">柱や梁を専用CADで立体図面に描き起こし、部材ひとつひとつに分解して自社工場に加工を依頼する</span>仕事です。あわせて部材の数量を拾う積算・見積にも携わります。</p>
+      <p style="margin-top:8px;">図面上では正しくても、現場では不具合が起きることがあります。工場や現場の声に耳を傾けながら完成形を組み立てていく——同社が「想像する仕事」と呼ぶ、建築知識が活きるデスクワーク中心の専門職です。</p>
+    </div>
+
+    <div class="sec-title">この会社の特徴と強み</div>
+    <div class="point">
+      <h3>① 商社・工場・工事が社内でつながっている</h3>
+      <p>建材を売るだけの商社でも、図面を描くだけの設計会社でもありません。自社で加工し、自社で施工まで行うため、<strong>自分の描いた図面がどう形になったか、フィードバックが社内から返ってくる</strong>環境です。設計実務から離れていた期間を、実地で取り戻しやすい構造です。</p>
+    </div>
+    <div class="point">
+      <h3>② 「経験・知識を問わず、入社後にイチから育てる」と公言</h3>
+      <p>採用サイトの職種紹介に明記されています。求めているのは即戦力の経験者ではなく、<strong>建築の基礎が身についていて、長く続けてくれる人</strong>。建築士資格の保有者を歓迎する方針です。</p>
+    </div>
+    <div class="point">
+      <h3>③ 76年続く安定基盤の上で、専門職として働ける</h3>
+      <p>建材流通という安定した収益基盤を持つ老舗です。プレカット設計の人材は全国的に不足しており、<strong>一度スキルが立ち上がれば50代以降も価値が落ちにくい職種</strong>です。腰を据えた「最後の転職」に向いています。</p>
+    </div>
+
+    <div class="sec-title">なぜ武藤様にご提案するのか</div>
+    <div class="you">
+      <h3>「資格を使う側」に戻る、現実的な入口だからです。</h3>
+      <p>武藤様は二級建築士・木造建築士をお持ちで、パナソニックエイジフリー時代には約3年半、Jw_cadでの図面作成を実務として担当されています。一方で、直近12年のTOTOではショールームの最前線。<strong>もしご自身の中に「資格をこのまま使わずに終わらせたくない」という思いが少しでもあるなら</strong>、この求人はそこに正面から応えるものです。</p>
+      <p style="margin-top:8px;">意匠設計への復帰はブランクの壁が高いのが実情ですが、<span class="em">木造構造×専用CADという限定された領域なら、資格＋図面の読み書きの土台がある方は十分に再スタートできます</span>。しかもTOTOで12年続けてこられた見積作成のご経験は、「積算」業務にそのままつながります。経験を捨てる転職ではなく、組み替える転職です。</p>
+      <p style="margin-top:8px;">なお、専用のプレカットCADは業界特有のソフトのため、経験者自体がほとんど市場に存在せず、<strong>各社とも入社後の習得が前提</strong>です。「使ったことがない」ことはハンデになりません。</p>
+    </div>
+
+    <div class="sec-title">この会社で得られるキャリア</div>
+    <div class="card">
+      <div class="step"><span class="n">1</span><p><strong>1〜2年目：</strong>専用CADの習得と、先輩設計者のもとでの物件担当。社内育成が前提の体制です。</p></div>
+      <div class="step"><span class="n">2</span><p><strong>3年目〜：</strong>物件を一人で担当し、図面から積算・見積まで一気通貫。建築士資格と実務経験が再び結びつきます。</p></div>
+      <div class="step"><span class="n">3</span><p><strong>中長期：</strong>プレカット設計者は全国的に不足している専門職。年齢ではなく正確さと知識で評価されるため、<strong>50代・60代まで働き続けられる専門性</strong>が手に入ります。</p></div>
+    </div>
+
+    <div class="sec-title">勤務条件（現時点の確認状況）</div>
+    <div class="card">
+      <table>
+        <tr><th>勤務地</th><td>本社（大阪市西区南堀江）想定。島本町からは阪急「水無瀬」→「西大橋」で通勤約50分圏です。</td></tr>
+        <tr><th>雇用形態</th><td>正社員</td></tr>
+        <tr><th>給与・休日等</th><td><strong>現在、企業に詳細を確認中です。</strong>確認が取れ次第、正確な条件をお伝えします。</td></tr>
+      </table>
+      <p class="note" style="margin-top:8px;">※参考：同社の総合職系中途求人は月給制＋諸手当、年間休日117日（日祝・盆・年末年始・指定土曜）の体系です。設計積算職の条件は別途確定値をご案内します。</p>
+    </div>
+
+    <div class="foot">
+      <p><strong>次のステップ：</strong>まずは選考ではなく「話を聞く場」として面接を設定できます。図面業務のブランクや実際の育成体制など、気になる点はその場で直接確認するのが一番早く正確です。<strong>来週以降でご都合のつく曜日を2〜3つ、担当キャリアアドバイザーまでお知らせください。</strong>日程はこちらで調整します。</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- ========================================================== -->
+<!--  PAGE 2 : 秀建                                              -->
+<!-- ========================================================== -->
+<div class="page s" id="page-s">
+
+  <div class="s-hero">
+    <div class="wrap">
+      <p class="kind">求人のご案内</p>
+      <h2>「コメダ珈琲店」をつくった会社で、<br>現場を動かす側に立つ。</h2>
+      <p class="co">株式会社秀建（SHUKENグループ）｜内装施工管理職（正社員）</p>
+      <p class="lead">武藤様が新築マンションの現場で経験された<strong>納期・進捗の管理、事業主や現場監督との調整</strong>。あの仕事を、商業施設の内装で「管理者の立場」から担う求人です。完全週休二日・振替休日の必須取得を明言している、建設業界では希少な会社です。</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+
+    <div class="sec-title">会社概要</div>
+    <div class="card">
+      <table>
+        <tr><th>会社名</th><td>株式会社秀建（SHUKENグループ中核会社）</td></tr>
+        <tr><th>本社</th><td>千葉県千葉市稲毛区山王町303-2　※グループ拠点：千葉・東京・大阪</td></tr>
+        <tr><th>創業</th><td>1998年（2018年にグループ各社へ分社化し、現在のグループ体制に）</td></tr>
+        <tr><th>事業内容</th><td>商業施設・公共施設の内装の企画・設計・施工（保育園・ホテル・飲食店・物販店・オフィス・サロン・温浴施設など）／官公庁発注工事／S造・RC造の新築工事</td></tr>
+        <tr><th>実績・業績</th><td>「俺のフレンチ」「俺のイタリアン」「コメダ珈琲店」など有名店舗の内装施工実績多数。官公庁案件も増加し、千葉県内トップクラスの売上で堅調に成長中。</td></tr>
+      </table>
+    </div>
+
+    <div class="sec-title">どんな仕事か</div>
+    <div class="card">
+      <p>飲食店・ホテル・保育所・オフィスなど、商業施設の内装工事における施工管理です。具体的には次の業務を担います。</p>
+      <ul class="plain" style="margin-top:8px;">
+        <li><strong>工程管理：</strong>作業工程の組み立て、進捗確認、現場スタッフへの指示</li>
+        <li><strong>品質・安全管理：</strong>仕上がりの確認、現場の安全確保</li>
+        <li><strong>予算管理・発注：</strong>見積書に基づく資材・工事の発注と確認</li>
+      </ul>
+      <p style="margin-top:8px;">仕事の中心は<span class="em">「段取りと調整」のデスク・現場ワーク</span>であり、職人として施工する仕事ではありません。グループ内に家具製造・配送・搬出の機能があるため、手配がスムーズに回せる体制です。</p>
+    </div>
+
+    <div class="sec-title">この会社の特徴と強み</div>
+    <div class="point">
+      <h3>① 街で目にする店を、自分の現場として持てる</h3>
+      <p>有名飲食チェーンから官公庁まで施工実績が幅広く、<strong>「この店、私が現場をやったんです」と言える仕事</strong>です。ショールームでお客様の住まいづくりを支えてきた立場から、空間を実際につくり上げる当事者へ回ります。</p>
+    </div>
+    <div class="point">
+      <h3>② 建設業界では珍しい「働き方」への本気度</h3>
+      <p>完全週休二日制を導入し、<strong>休日出勤が発生した場合は必ず振替休日を取得</strong>する運用を会社として明言しています。土日中心のショールーム勤務から、休み方を変えたい方に直接応える環境です。</p>
+    </div>
+    <div class="point">
+      <h3>③ 中途入社が多く、多様な経歴への理解がある社風</h3>
+      <p>求人原文に「中途社員も多く、様々なバックグラウンドへの理解がある」と明記されています。過去の採用でも40代・50代の活躍を打ち出しており、<strong>「施工管理一筋」でない経歴の方が馴染みやすい</strong>会社です。物件探しから設計・施工・家具造作までグループ一括提供できる総合力があるため、自分ならではの介在価値を発揮しやすい構造です。</p>
+    </div>
+
+    <div class="sec-title">なぜ武藤様にご提案するのか</div>
+    <div class="you">
+      <h3>施工管理の本質は「段取りと調整」。それは武藤様が20年やってきたことです。</h3>
+      <p>リブ・クリエート時代、武藤様は新築分譲マンションで<span class="em">納期・進捗の現場管理を行い、事業主や現場監督との調整</span>を担当されていました。施工管理という職種名ではなくても、中身は既に経験されています。</p>
+      <p style="margin-top:8px;">そこにTOTOの12年が乗ります。幅広い年代のお客様・業者の間に立つ折衝、クレーム対応、関係各所との情報共有——<strong>現場で一番不足しているのは技術より、この調整力です</strong>。さらに内装材・住宅設備の商品知識は、内装現場でそのまま通用します。</p>
+      <p style="margin-top:8px;">この求人は「経験を捨てて未経験職種に挑む」話ではなく、<strong>お持ちの経験を現場の管理者として組み替える</strong>話としてご提案しています。</p>
+    </div>
+
+    <div class="sec-title">この会社で得られるキャリア</div>
+    <div class="card">
+      <div class="step"><span class="n">1</span><p><strong>初年度：</strong>先輩管理者の現場で、工程・品質・安全管理の型を習得。中途受け入れに慣れた体制のため、最初から一人で現場を任されることはありません。</p></div>
+      <div class="step"><span class="n">2</span><p><strong>2〜3年目：</strong>店舗案件を中心に現場を担当。並行して<strong>2級建築施工管理技士の取得</strong>を目指せます（二級建築士をお持ちの武藤様は受験要件・学習面で有利です）。</p></div>
+      <div class="step"><span class="n">3</span><p><strong>中長期：</strong>建築士×施工管理技士のダブルライセンス人材へ。建設業界は技術者不足が続いており、<strong>年齢に左右されにくい市場価値</strong>を確立できます。</p></div>
+    </div>
+
+    <div class="sec-title">勤務条件（現時点の確認状況）</div>
+    <div class="card">
+      <table>
+        <tr><th>雇用形態</th><td>正社員</td></tr>
+        <tr><th>勤務地</th><td><strong>本求人の配属勤務地を企業に確認中です。</strong>グループは千葉・東京・大阪に拠点があり、大阪配属の可否を最優先で確認のうえご連絡します。</td></tr>
+        <tr><th>給与</th><td><strong>確認中です。</strong>確定値が取れ次第、正確にお伝えします。</td></tr>
+        <tr><th>休日</th><td>完全週休二日制／休日出勤時は振替休日を必ず取得（会社方針として明言）</td></tr>
+      </table>
+      <p class="note" style="margin-top:8px;">※勤務地の確認結果によっては、同じ「内装施工管理×働き方重視」の軸で関西の他社求人を代わりにご提案します。軸そのものは武藤様に合っていると考えています。</p>
+    </div>
+
+    <div class="foot">
+      <p><strong>次のステップ：</strong>まず私のほうで勤務地と給与の確定情報を取得し、折り返しご連絡します。そのうえで「現場の1日の流れ」「体力面の実際」など気になる点を直接確認できる面接の場を設定します。<strong>来週以降でご都合のつく曜日を2〜3つ、あわせてお知らせください。</strong></p>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== TAB SCRIPT ===== -->
+<script>
+function showPage(id){
+  document.getElementById('page-m').classList.remove('show');
+  document.getElementById('page-s').classList.remove('show');
+  document.getElementById('btn-m').className='tab-btn';
+  document.getElementById('btn-s').className='tab-btn';
+  if(id==='marukoma'){
+    document.getElementById('page-m').classList.add('show');
+    document.getElementById('btn-m').classList.add('active-m');
+  }else{
+    document.getElementById('page-s').classList.add('show');
+    document.getElementById('btn-s').classList.add('active-s');
+  }
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+// URLハッシュ対応（#shuken で直接秀建ページを開ける）
+if(location.hash==='#shuken') showPage('shuken');
+</script>
+</body>
+</html>
